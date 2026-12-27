@@ -1,0 +1,38 @@
+# Configuração local e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.vercel/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+
+# Instalação, build e relatórios
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+
+# Proteção adicional contra cópias acidentais
+[Pp][Rr][Dd]*.md
+IMPLEMENTATION_PLAN*.md
+private-docs/
+private/
+originais/
+*.bundle
+*.zip
+*.dump
+*.bak
+*.sqlite*
+*.db
