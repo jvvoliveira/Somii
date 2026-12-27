@@ -131,3 +131,9 @@ O exemplo pressupõe um item por tipo. O texto identifica o conceito mesmo sem c
 - [W3C — referência WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/)
 
 Os caminhos de arquivos, os papéis financeiros e a escala inicial de uso são decisões propostas para este produto. O guia não pressupõe que o repositório ou as ferramentas já estejam configurados.
+
+## 8. Direção de experiência do usuário
+
+Existe uma direção geral de UX aprovada para orientar a implementação dos componentes e a organização das interfaces. Consulte [UX.md](UX.md) para os princípios, os quatro cenários de acesso e os critérios de validação. Essa referência não fixa cores, tipografia ou identidade visual como definitivas, nem substitui os requisitos de negócio.
+
+Preserve as decisões deste guia sobre Tailwind CSS v4, shadcn/ui, tokens semânticos, componentização proporcional, responsividade, acessibilidade e reutilização de código. Use o protótipo como referência visual e comportamental quando disponível, sem copiar sua estrutura HTML/JavaScript para a aplicação. Em divergências, mantenha os requisitos aprovados e registre o ponto para revisão.

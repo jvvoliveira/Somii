@@ -38,3 +38,5 @@ O painel individual conta a receita uma vez. A declaração serve para planejar,
 **Tecnologias escolhidas** · Next.js com App Router, React, TypeScript, PostgreSQL, Supabase Auth, Tailwind CSS e shadcn/ui. A estratégia de testes combina Vitest, React Testing Library, Supabase local e Playwright.
 
 Os valores deste repositório são fictícios. Os exemplos descrevem comportamentos esperados para orientar a implementação e a revisão.
+
+A direção geral de UX foi aprovada como referência para orientar a experiência, com privacidade individual desde a concepção. Consulte [Experiência do usuário](docs/UX.md) para objetivos, organização das interfaces, cenários de acesso, acessibilidade e critérios técnicos. O protótipo é uma referência de validação, não uma implementação; os requisitos e documentos técnicos continuam governando o produto.
