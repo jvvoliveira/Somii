@@ -36,3 +36,8 @@ originais/
 *.bak
 *.sqlite*
 *.db
+
+# Protótipo e registros privados de UX
+**/Somii-Prototipo-UX.html
+**/VALIDACAO-UX.md
+/docs/ux/

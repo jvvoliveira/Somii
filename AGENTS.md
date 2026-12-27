@@ -35,3 +35,19 @@ O Somii é um organizador financeiro individual e de casal. Proteja a privacidad
 - Use o [modelo de PR](.github/PULL_REQUEST_TEMPLATE.md). Envie o link ao mantenedor e atualize evidências quando o diff mudar.
 - A aprovação e o merge são exclusivos do mantenedor. A IA não escreve diretamente na main, não aprova PRs, não conclui merge, não ativa auto-merge, não altera proteções e não executa deploy.
 - Informe arquivos alterados, testes executados, limitações e decisões pendentes. Distinga trabalho local de publicação e implantação.
+
+## Implementação de funcionalidades visuais
+
+Antes de implementar ou revisar uma funcionalidade visual, consulte, nesta ordem e conforme pertinência:
+
+1. Os requisitos de negócio aplicáveis.
+2. A documentação de arquitetura.
+3. O modelo de dados, quando pertinente.
+4. [UI_STANDARDS.md](docs/UI_STANDARDS.md).
+5. [UX.md](docs/UX.md).
+6. O registro privado de validação de UX, somente em ambiente local autorizado pelo mantenedor.
+7. O protótipo navegável privado, quando necessário e disponível, somente em ambiente local autorizado pelo mantenedor.
+
+A direção geral de UX foi aprovada como referência; isso não torna funcionalidades planejadas implementadas nem valida requisitos ou critérios individualmente. Em caso de divergência, preserve requisitos de negócio, arquitetura e modelo de dados em seus respectivos domínios e registre a divergência para revisão.
+
+Agentes em ambientes públicos, CI ou clones sem acesso à documentação privada devem continuar com a documentação pública disponível. Não procure cópias fora do escopo autorizado e não copie conteúdo privado para commits, issues, PRs, logs, capturas ou artefatos públicos.
