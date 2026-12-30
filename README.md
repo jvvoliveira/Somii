@@ -4,7 +4,7 @@
 
 O Somii parte de uma pergunta prática. Como combinar o orçamento da casa sem precisar abrir toda a vida financeira de cada pessoa? Cada participante escolhe quanto da sua renda entra no planejamento do casal. Uma despesa pode ser dos dois mesmo quando só uma pessoa pagou.
 
-> **Estado do projeto** · Em fase de desenho técnico. Este repositório apresenta a especificação pública da solução. Ainda não há aplicação executável, ambiente de demonstração ou resultados de testes de software.
+> **Estado do projeto** · A base da aplicação está em desenvolvimento. O modelo de UI/UX foi aprovado em 29/12/2026. Os fluxos financeiros descritos aqui são referências para implementação e validação.
 
 ## Um lançamento, duas visões
 
@@ -30,7 +30,8 @@ O painel individual conta a receita uma vez. A declaração serve para planejar,
 
 - [Arquitetura](docs/ARCHITECTURE.md) — limites do monólito modular, fluxo de uma receita e estratégia de testes.
 - [Modelo de dados](docs/DATABASE.md) — relações, integridade financeira e controle de acesso.
-- [Interface](docs/UI_STANDARDS.md) — tokens, componentes React, exemplos de Tailwind CSS e acessibilidade.
+- [Experiência do usuário](docs/UX.md) — navegação mobile first, leitura do mês, distribuição do orçamento e privacidade.
+- [Interface](docs/UI_STANDARDS.md) — identidade, tema claro, padrões responsivos, gráficos e acessibilidade.
 - [Desenvolvimento e revisão](CONTRIBUTING.md) — trabalho em pequenas entregas, TDD e critérios de revisão.
 - [Segurança](SECURITY.md) — tratamento de relatos e informações sensíveis.
 - [Instruções para agentes](AGENTS.md) — autonomia, contexto e limites de publicação.
@@ -39,4 +40,4 @@ O painel individual conta a receita uma vez. A declaração serve para planejar,
 
 Os valores deste repositório são fictícios. Os exemplos descrevem comportamentos esperados para orientar a implementação e a revisão.
 
-A direção geral de UX foi aprovada como referência para orientar a experiência, com privacidade individual desde a concepção. Consulte [Experiência do usuário](docs/UX.md) para objetivos, organização das interfaces, cenários de acesso, acessibilidade e critérios técnicos. O protótipo é uma referência de validação, não uma implementação; os requisitos e documentos técnicos continuam governando o produto.
+A experiência começa no celular. O Início destaca o disponível e a projeção do mês em verde-petróleo. No desktop, o resumo e o extrato recente dividem uma superfície clara. Em Orçamentos, a pizza mostra a distribuição planejada entre categorias e as barras permitem acompanhar o consumo de cada limite.

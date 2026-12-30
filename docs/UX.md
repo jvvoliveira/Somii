@@ -1,54 +1,54 @@
 # Experiência do usuário
 
-[Visão geral](../README.md) · [Interface](UI_STANDARDS.md) · [Arquitetura](ARCHITECTURE.md) · [Dados](DATABASE.md)
+[Visão geral](../README.md) · [Padrões de interface](UI_STANDARDS.md) · [Glossário](../GLOSSARY.md) · [Arquitetura](ARCHITECTURE.md) · [Dados](DATABASE.md)
 
-## Objetivos
+**Modelo aprovado em 29/12/2026.** Esta direção substitui a referência visual anterior. A aprovação cobre a organização das telas, a identidade e as interações descritas aqui. Cada funcionalidade continua sujeita aos requisitos de negócio, à autorização sobre os dados e à validação na aplicação.
 
-O Somii organiza o planejamento financeiro individual e compartilhado, com privacidade individual desde a concepção. A experiência deve ajudar cada pessoa a entender o mês, registrar movimentos sem configuração prévia e identificar quem pode ver cada informação. A participação em um espaço compartilhado não torna privadas as informações pessoais visíveis ao parceiro.
+## O que a pessoa deve conseguir fazer
 
-A direção geral de UX foi aprovada em 27/12/2026 a partir de um protótipo navegável. O protótipo orienta a exploração visual e comportamental, mas não valida isoladamente requisitos, critérios, regras financeiras ou escolhas de marca. Ele não representa uma aplicação implementada. Os requisitos de produto, arquitetura, modelo de dados e padrões de interface mantêm suas responsabilidades próprias.
+Ao abrir o Somii, identificar de quem são os dados, quanto está disponível e o que ainda deve mudar até o fim do mês. Ao registrar um gasto, saber quem poderá vê-lo, quem pagou e onde encontrá-lo depois. O primeiro lançamento deve ser possível sem configuração prévia.
 
-## Decisões de usabilidade
+A linguagem é próxima e direta. Usar descrições concretas como “Pago por Ana” ou “R$ 50,00 acima do limite”. Evitar julgamentos sobre hábitos financeiros. Reservar o primeiro plano para valores, datas, gráficos e ações úteis.
 
-- Apresentar o escopo Individual ou Casal de forma compreensível no contexto da tela e do lançamento.
-- Tornar visíveis responsabilidade e pagador como conceitos diferentes.
-- Antes de salvar uma receita distribuída, explicar o valor declarado ao casal e quais campos permanecem privados.
-- Mostrar valores monetários completos, datas e rótulos textuais; não depender apenas de cor ou ícone.
-- Oferecer ações principais claras e deixar opções menos frequentes acessíveis sem sobrecarregar o formulário inicial.
-- Diferenciar valores realizados, previstos e sugestões financeiras. Uma sugestão de acerto não deve parecer uma dívida quitada.
-- Prever estados de carregamento, erro, ausência de dados, resultado zero conhecido e informação ainda indisponível.
+## Navegação mobile first
 
-Esses princípios orientam a experiência. Cálculos, permissões e persistência devem ser definidos pelas fontes de referência correspondentes.
+Projetar a jornada completa no celular antes de distribuir o conteúdo em áreas maiores. Manter o seletor **Individual / Casal** identificável no topo quando houver vínculo ativo. O mês e as ações acompanham o conteúdo. A pessoa deve poder continuar a mesma tarefa ao mudar a largura, sem perder o período, a perspectiva ou o que digitou.
 
-## Arquitetura da informação
+| Tela | Navegação e ação principal | Organização do Início |
+| --- | --- | --- |
+| Celular | Barra inferior com **Início**, **Extrato**, **+** (Novo lançamento), **Metas** e **Mais**. Em Mais, abrir **Orçamentos** e **Vínculo**. | Cabeçalho e resumo em verde-petróleo. Abaixo, lançamentos sobre branco e seções complementares em sequência. |
+| Tablet | Manter os controles de toque e passar para a navegação ampla quando houver espaço para rótulos e valores completos. | Aproveitar a largura para a legenda e para agrupar seções sem espremer os dados. |
+| Desktop | Barra superior com **Início**, **Extrato**, **Orçamentos**, **Metas** e **Vínculo**. Botão **Novo lançamento** junto aos lançamentos. | Duas colunas sobre branco, resumo e gráfico à esquerda, últimos lançamentos à direita. Limitar a largura do conteúdo e usar uma divisória discreta. |
 
-A navegação de referência agrupa o produto em:
+Em telas largas, o verde destaca a marca, a opção ativa, o disponível, o gráfico e as ações. Evitar grandes blocos saturados em sessões longas. A navegação fixa deve deixar o último item, o foco e as ações de formulário acessíveis, inclusive com teclado virtual.
 
-1. **Visão geral:** resumo do período, movimentações recentes, distribuição de despesas por categoria, metas e, quando disponível, uma sugestão de acerto.
-2. **Lançamentos:** receitas, despesas e movimentos de metas, com filtros por período e tipo.
-3. **Orçamentos:** limites por categoria e acompanhamento de gastos.
-4. **Metas:** objetivos, progresso e movimentos associados.
-5. **Vínculo:** contexto do espaço compartilhado, convite e informações de encerramento.
+## Início e Extrato
 
-O conteúdo pode ser consultado no espaço individual ou compartilhado. A implementação deve garantir que cada perspectiva receba somente os dados que a pessoa está autorizada a acessar. Consultas, agregações, buscas, filtros, exportações e respostas serializadas fazem parte dessa fronteira.
+1. **Resumo.** Exibir o mês, o controle de ocultar valores e o disponível em destaque. No mês atual, separar “Disponível hoje” de “Previsão para o fim do mês”. Em mês encerrado, apresentar o disponível do período e o resultado antes das metas. O disponível do mês não equivale ao saldo bancário.
+2. **Evolução diária.** Usar linha contínua em degraus para o realizado, marcador laranja com o rótulo “Hoje” e trecho tracejado para a projeção. Em meses encerrados, encerrar a série no último dia sem marcador de hoje nem trecho futuro. Abrir pelo gráfico um resumo com receitas, despesas, resultado antes das metas, aportes líquidos, pendências pertinentes e valores por dia. Manter esses dados acessíveis também no celular.
+3. **Últimos lançamentos.** Priorizar descrição, data, valor com sinal e participante. Indicar responsabilidade, categoria e pagador ou recebedor quando aplicáveis. Em telas estreitas, manter os detalhes acessíveis ao abrir a linha. “Ver extrato completo” leva à lista do mesmo mês e perspectiva.
+4. **Extrato.** Permitir consulta por mês e filtros de receitas, despesas, movimentos de metas e previstos. Diferenciar data prevista de data efetiva. Uma pendência ainda não integra o realizado. Preservar os filtros de negócio pertinentes e evitar contagem duplicada.
+5. **Acompanhamento.** Mostrar gastos realizados por categoria, progresso das metas e sugestão opcional de acerto em seções secundárias. Distinguir o resultado após um eventual repasse do valor realizado. A sugestão não registra dívida, quitação ou transferência.
 
-## Hierarquia visual
+## Orçamentos
 
-A referência coloca o disponível do mês em posição de destaque, seguido de resultado antes das metas, receitas, despesas e aportes. Em áreas secundárias aparecem lançamentos, categorias, metas e sugestão de acerto. Cada movimento deve tornar reconhecíveis descrição, categoria quando aplicável, responsabilidade, pagador/recebedor, data e valor.
+A tela responde a duas perguntas diferentes. O mês e a perspectiva selecionados valem para ambas.
 
-A hierarquia precisa ser validada junto das definições financeiras do produto. Não inferir significado de valores ou somas a partir da aparência do protótipo. Usar tokens semânticos e componentes descritos em [UI_STANDARDS.md](UI_STANDARDS.md); cores, tipografia e identidade visual permanecem abertas a validação específica.
+| Pergunta | Visualização | Como conferir |
+| --- | --- | --- |
+| Como o orçamento foi distribuído? | Total planejado e gráfico de pizza. Cada fatia representa o limite vigente da categoria dividido pela soma dos limites vigentes do mesmo espaço e mês. | Mostrar nome e percentual na legenda. Selecionar uma fatia ou um item da legenda revela o limite em reais. Incluir categorias com limite e sem despesas. |
+| Quanto já foi gasto? | Barras de despesas pagas em relação ao limite de cada categoria. | Mostrar gasto, limite e valor livre ou excedente. Mesmo com a barra cheia, informar o excesso em reais. Aportes em metas e despesas pendentes ficam fora do consumo realizado. |
 
-## Navegação responsiva
+No celular, colocar a distribuição antes das barras. Empilhar gráfico e legenda quando necessário. No desktop, manter a distribuição à esquerda e o consumo à direita. Atualizar ambos ao mudar o mês, a perspectiva ou o limite, preservando a vigência. Com total conhecido igual a zero, explicar a ausência de orçamento distribuível e omitir a pizza. Com dados ainda indisponíveis, indicar o estado da consulta.
 
-A referência visual apresenta navegação lateral e conteúdo em colunas em telas largas, com controles reorganizados e conteúdo empilhado em telas estreitas. Mês, escopo e ações devem continuar localizáveis sem exigir rolagem horizontal. Formulários e diálogos devem conservar contexto, rótulos, foco visível, mensagens associadas e retorno de foco.
+**Exemplo fictício.** Com limites de R$ 750,00 para moradia e R$ 250,00 para transporte, a pizza mostra 75% e 25%. Se transporte consumir R$ 300,00, a barra informa R$ 50,00 acima do limite. A fatia continua em 25%.
 
-A responsividade deve ser validada em larguras estreitas, zoom de 200%, nomes longos e valores como R$ 1.234.567,89. O layout do protótipo não comprova essa validação.
+## Lançamentos, Metas e Vínculo
 
-## Painel individual e compartilhado
-
-O painel individual serve à consulta das próprias finanças. O painel compartilhado reúne informações autorizadas para o casal. Uma receita pode produzir perspectivas diferentes: o titular consulta a receita e sua configuração; o parceiro consulta somente a parcela declarada e os campos compartilhados. O valor privado não pode ser deduzido por totais, filtros, contagens ou mensagens.
-
-Despesas e metas compartilhadas precisam indicar responsabilidade e participante relevante. Um aporte em meta não deve ser confundido com gasto por categoria. Uma sugestão de acerto deve ficar conceitualmente separada das movimentações realizadas e respeitar a regra vigente do período.
+- **Despesa.** Dar prioridade a descrição, valor, responsabilidade, categoria, pagador quando aplicável e data. Quem registra pode ser diferente de quem paga. Deixar opções menos frequentes, como tags, parcelas e recorrência, acessíveis conforme o fluxo.
+- **Receita.** Antes de salvar, informar ao titular quanto ficará visível ao casal e quais dados continuam privados. Uma declaração ao casal não cria outra entrada. Cada perspectiva contabiliza a receita conforme as próprias regras. Nunca somar as duas perspectivas.
+- **Metas.** Exibir objetivo, progresso em reais e percentual, aportes e retiradas. Explicar como o movimento afeta o disponível sem alterar gastos por categoria.
+- **Vínculo.** Mostrar quem participa, o que é compartilhado e as consequências de encerrar. Confirmar o encerramento antes de concluir. No histórico, sinalizar a consulta em modo somente leitura e retirar ações de escrita, inclusive o botão de novo lançamento.
 
 ## Privacidade desde a concepção
 
@@ -60,32 +60,16 @@ Os quatro cenários abaixo são referências de experiência. O protótipo os si
 | --- | --- |
 | Titular | Consulta seus registros privados e compartilhados e controla a distribuição da própria receita conforme os requisitos. |
 | Parceiro | Consulta dados compartilhados permitidos, sem acesso ao total privado, à parcela não declarada ou à descrição privada da receita. Não altera a receita de outra pessoa. |
-| Terceiro sem vínculo | Usa seu próprio espaço. Um convite pendente não concede acesso ao espaço de outra pessoa; tentativas não autorizadas devem ser recusadas sem revelar dados. |
+| Terceiro sem vínculo | Usa seu próprio espaço. Um convite pendente não concede acesso ao espaço de outra pessoa. Tentativas não autorizadas devem ser recusadas sem revelar dados. |
 | Histórico após encerramento | Participantes originais podem consultar o histórico compartilhado permitido em modo somente leitura. Dados individuais seguem privados e novas relações não herdam o histórico. |
 
-## Acessibilidade
+Ocultar valores é um recurso de discrição. Mascarar também totais, prévias, descrições acessíveis e gráficos que revelem montantes ou proporções. Anunciar a ação e o estado do controle. Garantir no servidor que a renda privada nunca seja deduzida por campos, filtros, contagens, séries, totais, mensagens ou exportações.
 
-A implementação deve seguir os padrões públicos de interface e buscar WCAG 2.2 AA. Validar navegação por teclado, ordem e retorno do foco, nomes acessíveis, rótulos e erros associados, contraste, zoom e reflow. Comunicar significado com texto além de cor. Gráficos devem ter alternativa textual ou tabular. Controles de ocultar valores precisam anunciar sua ação e estado.
+## Validação de uma jornada
 
-As verificações devem abranger estados carregando, erro, vazio, zero e valor desconhecido, bem como conteúdo financeiro longo. O protótipo ainda não constitui evidência de conformidade.
+- No celular, pedir que uma pessoa registre uma despesa, explique quem pode vê-la e a encontre no Extrato. Repetir em tela ampla com a mesma perspectiva.
+- Conferir que uma receita com declaração fixa alterada apenas na parte privada deixa intacta a resposta para o parceiro, inclusive nos dados dos gráficos. Testar as permissões dos quatro cenários nas camadas aplicáveis.
+- Verificar com teclado, toque e leitor de tela se é possível consultar um dia e uma categoria sem depender de cor ou de passar o ponteiro. Conferir valores extensos, zoom de 200%, foco, estados vazios, zero, carregamento e erro conforme os [padrões de interface](UI_STANDARDS.md).
+- Reproduzir uma mudança de mês, um pagamento em data diferente da prevista e um limite excedido. Conferir que o histórico conserva os dados autorizados e bloqueia alterações.
 
-## Exemplos fictícios
-
-- **Visão individual:** uma pessoa recebe R$ 6.000 e consulta o total no espaço privado.
-- **Planejamento compartilhado:** a mesma pessoa declara R$ 3.500 ao casal. A outra pessoa consulta o valor compartilhado autorizado, sem receber o total privado.
-- **Despesa compartilhada:** uma despesa do casal pode ser paga por uma só pessoa; a interface identifica separadamente responsabilidade e pagador.
-
-Os exemplos descrevem comportamento esperado, não funcionalidade disponível. Os valores são fictícios.
-
-## Critérios técnicos de validação
-
-Para cada fluxo visual, vincular os requisitos pertinentes e demonstrar:
-
-- A perspectiva correta para titular, parceiro, terceiro e histórico encerrado, incluindo ações permitidas e recusadas.
-- Respostas do servidor e dados serializados sem campos privados ou inferências por totais, filtros, contagens e erros.
-- Datas previstas e efetivas, valores realizados e projetados e estados de carregamento, vazio, erro e zero conforme o fluxo.
-- Operação por teclado, foco, mensagens acessíveis, contraste WCAG 2.2 AA, zoom de 200%, reflow e leitura de valores extensos.
-- Coerência entre rótulos, responsabilidade, pagador, visibilidade, metas, orçamento e sugestão de acerto.
-- Cobertura automatizada adequada à camada: regras do domínio, interação acessível, autorização e persistência e jornadas responsivas, quando implementadas.
-
-As fontes de produto e os padrões técnicos mantêm seus escopos próprios. Funcionalidades planejadas não devem ser descritas como implementadas.
+Esses critérios orientam a implementação e a revisão. A aprovação visual não comprova segurança, acessibilidade ou disponibilidade dos fluxos em produção.

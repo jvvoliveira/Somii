@@ -15,6 +15,7 @@ supabase/.branches/
 # Instalação, build e relatórios
 node_modules/
 .next/
+/next-env.d.ts
 out/
 coverage/
 playwright-report/
