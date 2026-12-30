@@ -18,7 +18,14 @@ Não publique material interno, dados reais ou exemplos identificáveis. Em caso
 - Comece por um teste que falhe pelo motivo esperado. Implemente e demonstre um comportamento por vez. Para correções, inclua regressão. Revise e refatore com os testes verdes.
 - Use os comandos definidos no próprio projeto para formatação, lint, checagem de tipos, build, testes unitários e de componentes. Inclua as integrações e jornadas afetadas. Use dados sintéticos e banco local isolado.
 - Em mudanças de persistência, valide banco novo, atualização sobre o estado anterior, isolamento por usuário e recuperação após falha. Explique como reverter a mudança sem perda de dados.
-- Em mudanças visuais, anexe evidências com dados fictícios e use a [lista de revisão visual](docs/UI_STANDARDS.md). Para mudanças de permissão, demonstre um acesso permitido e uma recusa na camada de dados.
+- Em mudanças visuais, siga a [revisão de interface](#revisão-de-interface). Para mudanças de permissão, demonstre um acesso permitido e uma recusa na camada de dados.
+
+## Revisão de interface
+
+1. Identifique a jornada em [UX](docs/UX.md) e use a [lista de revisão visual](docs/UI_STANDARDS.md). Comece pelo celular. Repita a tarefa em uma largura intermediária e no desktop, conferindo se as ações continuam acessíveis com teclado, toque e zoom de 200%.
+2. Anexe evidências da aplicação com dados fictícios em celular e desktop. Informe larguras, estados exercitados e pendências. Inclua o foco após fechar diálogos, os efeitos da barra fixa e a leitura de valores longos quando pertinentes.
+3. Para gráficos, confira os números e o período com a alternativa textual. Valide realizado e previsto, limites e consumo, seleção sem mouse e ocultação de valores conforme a área afetada.
+4. Quando o fluxo envolver mais de uma perspectiva, verifique a resposta autorizada e os dados serializados, além da tela. Em alterações apenas documentais, confira links, exemplos e coerência entre os guias.
 
 ## Aprovação
 

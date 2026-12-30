@@ -48,7 +48,9 @@ Antes de implementar ou revisar uma funcionalidade visual, consulte, nesta ordem
 6. O registro privado de validação de UX, somente em ambiente local autorizado pelo mantenedor.
 7. O protótipo navegável privado, quando necessário e disponível, somente em ambiente local autorizado pelo mantenedor.
 
-A direção geral de UX foi aprovada como referência; isso não torna funcionalidades planejadas implementadas nem valida requisitos ou critérios individualmente. Em caso de divergência, preserve requisitos de negócio, arquitetura e modelo de dados em seus respectivos domínios e registre a divergência para revisão.
+Aplique o modelo aprovado em 29/12/2026. Comece pela jornada completa no celular (mobile first), em tema claro. Antes de concluir, confira a mesma tarefa em tela ampla. Use a seção de navegação de [UX.md](docs/UX.md) para conferir ações, perspectiva e hierarquia. Para gráficos, verifique também o significado da série, a alternativa textual e a ocultação de valores conforme [UI_STANDARDS.md](docs/UI_STANDARDS.md).
+
+A aprovação visual não comprova que os fluxos estejam implementados ou validados. Preserve requisitos de negócio, arquitetura e modelo de dados nos respectivos domínios. Registre divergências para revisão. Mantenha simulações de perfil e dados de demonstração fora da aplicação.
 
 Agentes em ambientes públicos, CI ou clones sem acesso à documentação privada devem continuar com a documentação pública disponível. Não procure cópias fora do escopo autorizado e não copie conteúdo privado para commits, issues, PRs, logs, capturas ou artefatos públicos.
 
