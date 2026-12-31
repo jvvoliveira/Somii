@@ -33,6 +33,7 @@ O painel individual conta a receita uma vez. A declaração serve para planejar,
 - [Experiência do usuário](docs/UX.md) — navegação mobile first, leitura do mês, distribuição do orçamento e privacidade.
 - [Interface](docs/UI_STANDARDS.md) — identidade, tema claro, padrões responsivos, gráficos e acessibilidade.
 - [Desenvolvimento e revisão](CONTRIBUTING.md) — trabalho em pequenas entregas, TDD e critérios de revisão.
+- [Ambiente local e CI](docs/DEVELOPMENT.md) — versões, instalação, comandos e limites da validação automatizada.
 - [Segurança](SECURITY.md) — tratamento de relatos e informações sensíveis.
 - [Instruções para agentes](AGENTS.md) — autonomia, contexto e limites de publicação.
 

@@ -6,11 +6,13 @@
 
 ## 1. Identidade e composição
 
-- **Marca.** Usar a assinatura “somii” em minúsculas com os dois pontos dos “i” em laranja. Usar branco sobre verde-petróleo e verde-petróleo sobre branco. Oferecer o nome acessível “Somii”. Repetir o laranja no marcador de hoje ajuda a reconhecer a marca.
-- **Hierarquia.** Começar pelo valor disponível, seguido da previsão, evolução e lançamentos. Alinhar à esquerda a informação principal e à direita valores comparáveis nas listas. Usar fonte sem serifa legível, pesos regular e seminegrito, algarismos tabulares e moeda completa em pt-BR. Evitar negrito generalizado. A família tipográfica e os tamanhos exatos podem ser ajustados pela legibilidade.
+- **Marca.** Usar a assinatura vetorial “somii” em minúsculas, com traços arredondados e os dois pontos dos “i” em laranja. A marca é um desenho independente da fonte dos textos; não substituí-la por texto digitado. Usar branco sobre verde-petróleo e verde-petróleo sobre branco. Oferecer o nome acessível “Somii”. Repetir o laranja no marcador de hoje ajuda a reconhecer a marca.
+- **Hierarquia.** Começar pelo valor disponível, seguido da previsão, evolução e lançamentos. Alinhar à esquerda a informação principal e à direita valores comparáveis nas listas. Usar a pilha `"Segoe UI", system-ui, sans-serif`, com pesos regular e seminegrito, algarismos tabulares e moeda completa em pt-BR. A Segoe UI é utilizada quando disponível no sistema; nos demais ambientes, aplica-se a fonte de sistema substituta. Evitar negrito generalizado. Os tamanhos exatos podem ser ajustados pela legibilidade.
 - **Superfícies.** Usar espaços em branco, alinhamento e divisórias finas para agrupar conteúdo. No celular, concentrar a área verde no cabeçalho e no resumo do Início. No desktop, priorizar fundo branco e destaques pontuais em verde. Reservar cartões para agrupamentos com função clara. Evitar uma grade de caixas, sombras repetidas, gradientes decorativos e ícones coloridos em cada lançamento.
 - **Conforto.** Preservar margens e ritmo entre linhas em consultas prolongadas. Limitar a largura útil no desktop. Testar a leitura em sequência de valores, rótulos e datas sem exigir que o olhar percorra a largura inteira do monitor.
 - **Movimento.** Usar transições breves para explicar mudanças de contexto ou resultado. Respeitar `prefers-reduced-motion` e manter a informação disponível sem animação. Evitar contagens artificiais a partir de zero e ilustrações sem função na tarefa.
+
+**Alinhamento aprovado em 31/12/2026.** A tipografia dos textos usa a pilha de fontes do sistema acima, e a assinatura da marca preserva seu desenho vetorial.
 
 ## 2. Tokens e cor
 
