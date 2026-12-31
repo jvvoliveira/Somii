@@ -14,12 +14,14 @@ supabase/.branches/
 
 # Instalação, build e relatórios
 node_modules/
+.local/
 .next/
 /next-env.d.ts
 out/
 coverage/
 playwright-report/
 test-results/
+/dependency-audit.json
 *.tsbuildinfo
 *.log
 .DS_Store
