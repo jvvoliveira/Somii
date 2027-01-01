@@ -67,6 +67,113 @@ export type Database = {
           },
         ];
       };
+      income_allocations: {
+        Row: {
+          amount_in_cents: number;
+          author_id: string;
+          created_at: string;
+          description: string | null;
+          expected_date: string;
+          id: string;
+          income_id: string | null;
+          received_date: string | null;
+          updated_at: string;
+          workspace_id: string;
+        };
+        Insert: {
+          amount_in_cents: number;
+          author_id: string;
+          created_at?: string;
+          description?: string | null;
+          expected_date: string;
+          id?: string;
+          income_id?: string | null;
+          received_date?: string | null;
+          updated_at?: string;
+          workspace_id: string;
+        };
+        Update: {
+          amount_in_cents?: number;
+          author_id?: string;
+          created_at?: string;
+          description?: string | null;
+          expected_date?: string;
+          id?: string;
+          income_id?: string | null;
+          received_date?: string | null;
+          updated_at?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "income_allocations_income_id_fkey";
+            columns: ["income_id"];
+            isOneToOne: true;
+            referencedRelation: "incomes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "income_allocations_workspace_id_author_id_fkey";
+            columns: ["workspace_id", "author_id"];
+            isOneToOne: false;
+            referencedRelation: "workspace_members";
+            referencedColumns: ["workspace_id", "user_id"];
+          },
+        ];
+      };
+      incomes: {
+        Row: {
+          allocation_amount_in_cents: number | null;
+          allocation_percentage: number | null;
+          allocation_type: Database["public"]["Enums"]["income_allocation_type"];
+          amount_in_cents: number;
+          author_id: string;
+          created_at: string;
+          description: string;
+          expected_date: string;
+          id: string;
+          received_date: string | null;
+          updated_at: string;
+          workspace_id: string;
+        };
+        Insert: {
+          allocation_amount_in_cents?: number | null;
+          allocation_percentage?: number | null;
+          allocation_type: Database["public"]["Enums"]["income_allocation_type"];
+          amount_in_cents: number;
+          author_id: string;
+          created_at?: string;
+          description: string;
+          expected_date: string;
+          id: string;
+          received_date?: string | null;
+          updated_at?: string;
+          workspace_id: string;
+        };
+        Update: {
+          allocation_amount_in_cents?: number | null;
+          allocation_percentage?: number | null;
+          allocation_type?: Database["public"]["Enums"]["income_allocation_type"];
+          amount_in_cents?: number;
+          author_id?: string;
+          created_at?: string;
+          description?: string;
+          expected_date?: string;
+          id?: string;
+          received_date?: string | null;
+          updated_at?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "incomes_workspace_id_author_id_fkey";
+            columns: ["workspace_id", "author_id"];
+            isOneToOne: false;
+            referencedRelation: "workspace_members";
+            referencedColumns: ["workspace_id", "user_id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           auth_user_id: string | null;
@@ -159,9 +266,27 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      delete_income: {
+        Args: { p_income_id: string };
+        Returns: undefined;
+      };
+      save_income: {
+        Args: {
+          p_allocation_amount_in_cents: number | null;
+          p_allocation_percentage: number | null;
+          p_allocation_type: Database["public"]["Enums"]["income_allocation_type"];
+          p_amount_in_cents: number;
+          p_description: string;
+          p_expected_date: string;
+          p_income_id: string;
+          p_received_date: string | null;
+          p_shared_amount_in_cents: number;
+        };
+        Returns: undefined;
+      };
     };
     Enums: {
+      income_allocation_type: "NONE" | "FULL" | "FIXED" | "PERCENTAGE";
       workspace_kind: "PERSONAL" | "COUPLE";
     };
     CompositeTypes: {
@@ -293,6 +418,7 @@ export const Constants = {
   },
   public: {
     Enums: {
+      income_allocation_type: ["NONE", "FULL", "FIXED", "PERCENTAGE"],
       workspace_kind: ["PERSONAL", "COUPLE"],
     },
   },
