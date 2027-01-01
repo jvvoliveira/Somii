@@ -16,6 +16,7 @@ describe("envio de receita", () => {
         submission({
           incomeId,
           description: "  Salário  ",
+          publicDescription: "  Renda para as contas  ",
           amount: "8000,00",
           expectedDate: "2027-01-31",
           allocationType: "FIXED",
@@ -27,6 +28,7 @@ describe("envio de receita", () => {
       command: {
         incomeId,
         description: "Salário",
+        publicDescription: "Renda para as contas",
         amountInCents: 800_000,
         expectedDate: "2027-01-31",
         allocation: { type: "FIXED", amountInCents: 500_000 },
@@ -48,6 +50,22 @@ describe("envio de receita", () => {
     );
 
     expect(result.ok && result.command.sharedAmountInCents).toBe(540_000);
+  });
+
+  test("normaliza descrição pública vazia para null sem reutilizar a privada", () => {
+    const result = parseIncomeSubmission(
+      submission({
+        incomeId,
+        description: "Salário privado",
+        publicDescription: "   ",
+        amount: "8000,00",
+        expectedDate: "2027-01-31",
+        allocationType: "FIXED",
+        fixedAmount: "5000,00",
+      }),
+    );
+
+    expect(result.ok && result.command.publicDescription).toBeNull();
   });
 
   test.each(["2027-02-29", "2027-01-1", "not-a-date"])(

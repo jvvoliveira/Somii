@@ -132,6 +132,7 @@ export type Database = {
           description: string;
           expected_date: string;
           id: string;
+          public_description: string | null;
           received_date: string | null;
           updated_at: string;
           workspace_id: string;
@@ -146,6 +147,7 @@ export type Database = {
           description: string;
           expected_date: string;
           id: string;
+          public_description?: string | null;
           received_date?: string | null;
           updated_at?: string;
           workspace_id: string;
@@ -160,6 +162,7 @@ export type Database = {
           description?: string;
           expected_date?: string;
           id?: string;
+          public_description?: string | null;
           received_date?: string | null;
           updated_at?: string;
           workspace_id?: string;
@@ -277,6 +280,7 @@ export type Database = {
           p_allocation_type: Database["public"]["Enums"]["income_allocation_type"];
           p_amount_in_cents: number;
           p_description: string;
+          p_public_description: string | null;
           p_expected_date: string;
           p_income_id: string;
           p_received_date: string | null;

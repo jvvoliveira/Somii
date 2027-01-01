@@ -4,6 +4,7 @@ import { parseAmountInCents, parsePercentageBasisPoints } from "./input";
 export type SaveIncomeCommand = {
   incomeId: string;
   description: string;
+  publicDescription: string | null;
   amountInCents: number;
   expectedDate: string;
   allocation: IncomeAllocation;
@@ -40,6 +41,7 @@ function isCalendarDate(value: string): boolean {
 export function parseIncomeSubmission(formData: FormData): SubmissionResult {
   const incomeId = getText(formData, "incomeId");
   const description = getText(formData, "description")?.trim();
+  const publicDescription = getText(formData, "publicDescription")?.trim();
   const amount = getText(formData, "amount");
   const expectedDate = getText(formData, "expectedDate");
   const allocationType = getText(formData, "allocationType");
@@ -119,6 +121,8 @@ export function parseIncomeSubmission(formData: FormData): SubmissionResult {
       command: {
         incomeId,
         description,
+        publicDescription:
+          sharedAmountInCents > 0 ? publicDescription || null : null,
         amountInCents,
         expectedDate,
         allocation,

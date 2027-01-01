@@ -38,6 +38,7 @@ export async function saveIncomeAction(
   const { error } = await client.rpc("save_income", {
     p_income_id: parsed.command.incomeId,
     p_description: parsed.command.description,
+    p_public_description: parsed.command.publicDescription,
     p_amount_in_cents: parsed.command.amountInCents,
     p_expected_date: parsed.command.expectedDate,
     p_received_date: null,

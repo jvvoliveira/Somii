@@ -73,6 +73,7 @@ async function saveIncome(db, values) {
   return db.rpc("save_income", {
     p_income_id: values.id,
     p_description: values.description,
+    p_public_description: values.publicDescription ?? null,
     p_amount_in_cents: values.amount,
     p_expected_date: "2027-01-31",
     p_received_date: null,
@@ -86,6 +87,7 @@ async function saveIncome(db, values) {
 const fixedSave = await saveIncome(ana, {
   id: incomeId,
   description: "Salário privado sintético",
+  publicDescription: "Renda para a casa",
   amount: 800_000,
   type: "FIXED",
   fixed: 500_000,
@@ -96,13 +98,14 @@ assert.ifError(fixedSave.error);
 const ownerIncome = await ana
   .from("incomes")
   .select(
-    "id,description,amount_in_cents,allocation_type,allocation_amount_in_cents",
+    "id,description,public_description,amount_in_cents,allocation_type,allocation_amount_in_cents",
   )
   .eq("id", incomeId)
   .single();
 assert.ifError(ownerIncome.error);
 assert.equal(ownerIncome.data.amount_in_cents, 800_000);
 assert.equal(ownerIncome.data.description, "Salário privado sintético");
+assert.equal(ownerIncome.data.public_description, "Renda para a casa");
 
 const partnerProjection = await bia
   .from("income_allocations")
@@ -125,7 +128,7 @@ assert.deepEqual(
     "workspace_id",
   ].sort(),
 );
-assert.equal(partnerProjection.data[0].description, null);
+assert.equal(partnerProjection.data[0].description, "Renda para a casa");
 assert.equal(
   JSON.stringify(partnerProjection.data[0]).includes(
     "Salário privado sintético",
@@ -173,6 +176,7 @@ assert.deepEqual(outsiderProjection.data, []);
 const correctedSave = await saveIncome(ana, {
   id: incomeId,
   description: "Salário privado sintético",
+  publicDescription: "Renda para a casa",
   amount: 900_000,
   type: "FIXED",
   fixed: 500_000,

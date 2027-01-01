@@ -18,7 +18,7 @@ describe("formulário de receita", () => {
 
     expect(
       screen.getByText(
-        "Só você vê a descrição privada e o valor total. O casal vê apenas o valor declarado.",
+        "Só você vê a descrição privada e o valor total. O casal vê o valor declarado e, se informado, a descrição pública.",
       ),
     ).toBeVisible();
   });
