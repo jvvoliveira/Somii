@@ -18,6 +18,27 @@ Usar npm e `package-lock.json` para reproduzir a instalação. Conferir `node --
 
 Referência: [distribuição oficial do Node.js](https://nodejs.org/en/download).
 
+## Sessão e espaços · decisão de 31/12/2026
+
+A base de identidade usa Supabase Auth, perfil interno, espaço individual e espaço do casal. A migração cria a categoria **Outros** em cada espaço; o catálogo adicional de categorias será tratado com a funcionalidade de classificação. A criação do perfil e do espaço individual é uma operação interna idempotente. O acesso direto da API de dados aceita apenas leituras autorizadas por RLS e não permite criar ou modificar espaços, participantes e categorias.
+
+Esta etapa usa três contas fictícias locais: duas compartilham um espaço de casal e a terceira possui apenas o seu espaço individual. A operação interna de criação ainda não tem um chamador no fluxo público; ele será definido junto com o cadastro. Cadastro público, login na interface, convites de casal e telas financeiras ainda não fazem parte desta entrega. A consulta de espaços no servidor valida a sessão antes de selecionar somente identificador, tipo e data de arquivamento. Uma sessão inválida gera um evento de acesso negado sem valores, nomes ou identificadores pessoais.
+
+Para validar o banco local, é necessário Docker em execução. O Supabase CLI está no projeto como dependência de desenvolvimento. Os comandos abaixo atuam apenas na stack local; não use `--remote` ou `--linked` nesses testes.
+
+```sh
+npx --no-install supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector
+npx --no-install supabase db reset
+npm run test:db
+npm run test:integration
+```
+
+O reset recria o banco local, aplica as migrations e carrega `supabase/seed.sql` com dados fictícios. O teste pgTAP cobre criação repetida, categoria padrão, cardinalidade e RLS. O teste de integração autentica as três contas locais pelo Auth e verifica a API de dados com as identidades separadas. Para usar a consulta do servidor no app, copie `.env.example` para `.env.local` e preencha a chave publicável indicada por `npx --no-install supabase status -o env`; não versione a chave. O fluxo de login da interface será acrescentado em entrega própria.
+
+A migration é aditiva sobre a base anterior, que não tinha tabelas financeiras. Para reverter código antes de qualquer dado persistido, reverta a migration junto com seus consumidores. Depois que houver dados, uma reversão precisa de migration progressiva que preserve perfis, participações e histórico, com ensaio de restauração.
+
+**Validação local em 31/12/2026.** O banco foi recriado a partir da migration e da fixture. Passaram 25 verificações pgTAP, incluindo arquivo histórico e recusa de cardinalidade inválida, e o teste com três sessões reais pela API de dados. Cadastro público foi recusado. Formatação, lint, tipos, build, 10 testes de unidade/componente, cobertura, seis jornadas Chromium e auditoria de dependências passaram. A execução do novo job de integração no GitHub Actions permanece pendente até existir PR.
+
 ## Validação
 
 Usar Vitest e React Testing Library para os testes de componentes, conforme a estratégia em [Arquitetura](ARCHITECTURE.md). Em 31/12/2026, foi aprovado iniciar as jornadas Playwright com Chromium, em tamanhos de celular e desktop.
@@ -41,7 +62,7 @@ Os critérios desta seção foram aprovados em 31/12/2026 e orientam a configura
 
 A página institucional orienta quais componentes serão necessários. Adicionar primitivas shadcn/ui somente quando houver uso real na tela.
 
-Esta entrega trata da base da aplicação. Sessão, persistência e testes de integração com banco pertencem às funcionalidades que introduzirem essas camadas. A configuração local do CI não altera proteções remotas nem autoriza publicação ou implantação.
+A entrega inicial tratou da base da aplicação. Sessão, persistência e testes de integração com banco foram acrescentados na etapa descrita acima. A configuração local do CI não altera proteções remotas nem autoriza publicação ou implantação.
 
 ## Executar localmente
 
@@ -70,6 +91,8 @@ O Playwright inicia e encerra seu próprio servidor em `127.0.0.1:3100`. Deixar 
 | `npm run typecheck` | Gerar os tipos de rotas e executar TypeScript estrito |
 | `npm test` | Executar testes de componente e do agregado do CI |
 | `npm run test:watch` | Repetir testes durante o desenvolvimento |
+| `npm run test:db` | Verificar integridade e RLS no Supabase local com pgTAP |
+| `npm run test:integration` | Verificar Auth e acesso direto à API de dados com contas fictícias |
 | `npm run test:coverage` | Gerar relatórios em `coverage/` |
 | `npm run build` | Compilar a aplicação para produção |
 | `npm run test:e2e` | Executar as jornadas contra o build existente |
@@ -79,7 +102,7 @@ O Prettier ordena classes Tailwind e reconhece `cn`. Markdown permanece sujeito 
 
 ## CI e evidências
 
-O workflow `.github/workflows/ci.yml` executa nos PRs destinados a `master` e nos pushes para essa branch. Os jobs verificam qualidade, componentes e cobertura, build e navegador, e dependências. Usam permissões de leitura, checkout sem credencial persistida e actions fixadas por commit.
+O workflow `.github/workflows/ci.yml` executa nos PRs destinados a `master` e nos pushes para essa branch. Os jobs verificam qualidade, componentes e cobertura, Supabase local e isolamento, build e navegador, e dependências. Usam permissões de leitura, checkout sem credencial persistida e actions fixadas por commit.
 
 O job **Verificações obrigatórias** recebe os resultados dos demais e executa `scripts/check-ci.mjs`. Ele recusa falha, cancelamento, job pulado ou resultado obrigatório ausente. Exigir esse status na proteção da branch depende da configuração do mantenedor; o workflow não altera essa proteção.
 
