@@ -6,6 +6,7 @@ export type OwnedIncome = Pick<
   Tables<"incomes">,
   | "id"
   | "description"
+  | "public_description"
   | "amount_in_cents"
   | "expected_date"
   | "allocation_type"
@@ -81,7 +82,7 @@ export async function getIncomePageData(
   const { data: incomes, error: incomesError } = await client
     .from("incomes")
     .select(
-      "id,description,amount_in_cents,expected_date,allocation_type,allocation_amount_in_cents,allocation_percentage",
+      "id,description,public_description,amount_in_cents,expected_date,allocation_type,allocation_amount_in_cents,allocation_percentage",
     )
     .eq("workspace_id", personalSpace.id)
     .order("expected_date", { ascending: false });

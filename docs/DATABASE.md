@@ -38,6 +38,8 @@ A identidade da aplicação usa um ID próprio. Separá-lo da conta de autentica
 | Metas | Derivar o saldo de aportes e retiradas. Verificar alterações simultâneas e rejeitar correções que produzam saldo diário negativo |
 | Acerto | Usar apenas receitas compartilhadas recebidas e despesas compartilhadas pagas no período. Manter a regra de divisão por vigência |
 
+Na origem privada, a descrição pública opcional permanece separada da descrição privada. A projeção do casal recebe somente esse texto, que pode ficar vazio. Nunca preencher a descrição pública com o texto privado.
+
 ## Três casos de borda
 
 **Pagamento em outro mês.** Uma conta vence em 31 de janeiro e é paga em 2 de fevereiro. A data prevista continua em janeiro. A pendência é encerrada e o pagamento entra uma vez em fevereiro. Usar datas de calendário para eventos financeiros e instantes UTC para auditoria.

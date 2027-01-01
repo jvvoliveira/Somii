@@ -54,6 +54,7 @@ describe("ações de receita", () => {
         submission({
           incomeId,
           description: "Receita privada",
+          publicDescription: "Renda para as contas",
           amount: "9000,00",
           expectedDate: "2027-01-31",
           allocationType: "PERCENTAGE",
@@ -65,6 +66,7 @@ describe("ações de receita", () => {
     expect(rpc).toHaveBeenCalledWith("save_income", {
       p_income_id: incomeId,
       p_description: "Receita privada",
+      p_public_description: "Renda para as contas",
       p_amount_in_cents: 900_000,
       p_expected_date: "2027-01-31",
       p_received_date: null,

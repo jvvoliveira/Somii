@@ -3,18 +3,11 @@ import Link from "next/link";
 import { calculateSharedAmount } from "../domain/distribution";
 import { DeleteIncomeForm } from "./delete-income-form";
 import { IncomeForm } from "./income-form";
+import { formatCurrency } from "./format-currency";
 import type {
   IncomePageData,
   OwnedIncome,
 } from "../server/get-income-page-data";
-
-function formatCurrency(amountInCents: number): string {
-  const reais = Math.floor(amountInCents / 100);
-  const centavos = String(amountInCents % 100).padStart(2, "0");
-  return `R$ ${new Intl.NumberFormat("pt-BR", {
-    maximumFractionDigits: 0,
-  }).format(reais)},${centavos}`;
-}
 
 function formatDate(value: string): string {
   const [year, month, day] = value.split("-").map(Number);
@@ -154,6 +147,7 @@ export function IncomeWorkspace({
                           <IncomeForm
                             incomeId={income.id}
                             income={income}
+                            publicDescription={income.public_description}
                             hasActiveCouple={data.hasActiveCouple}
                           />
                           <DeleteIncomeForm incomeId={income.id} />

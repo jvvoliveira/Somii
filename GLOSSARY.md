@@ -51,6 +51,12 @@ A parte da **Receita** que a pessoa declara para o planejamento do casal. Contin
 **Renda privada**:
 A parte da **Receita** que não foi declarada ao casal. Fica visível somente para a pessoa e não pode ser deduzida por totais ou filtros compartilhados.
 
+**Descrição privada**:
+O texto da **Receita** visível somente ao titular. Não preenche nem revela a **Descrição pública**.
+
+**Descrição pública**:
+O texto opcional da **Receita** que pode ser consultado pelos participantes autorizados. Se ficar vazia, a **Descrição privada** permanece oculta.
+
 **Despesa**:
 Uma saída de dinheiro, prevista ou paga, atribuída a uma pessoa ou ao casal. Uma despesa compartilhada pode ter um **Pagador** diferente do **Responsável**.
 

@@ -1,7 +1,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(32);
 
 select has_table('public', 'incomes', 'receitas individuais existem');
 select has_table('public', 'income_allocations', 'declarações compartilhadas existem');
@@ -57,17 +57,18 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub', '30000000-0000-4000-8000-000000000001', true);
 select lives_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000101', 'Salário', 800000,
+    '30000000-0000-4000-8000-000000000101', 'Salário', 'Renda para a casa', 800000,
     '2027-01-31', null, 'FIXED', 500000, null, 500000
   )$$,
   'A registra uma receita fixa compartilhada'
 );
 select is((select count(*)::int from public.incomes where id = '30000000-0000-4000-8000-000000000101'), 1, 'A lê uma única origem');
 select is((select count(*)::int from public.income_allocations where amount_in_cents = 500000), 1, 'B recebe uma única declaração autorizada');
+select is((select description from public.income_allocations where amount_in_cents = 500000), 'Renda para a casa', 'B recebe somente a descrição pública opcional');
 
 select throws_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000102', 'Inválida', 800000,
+    '30000000-0000-4000-8000-000000000102', 'Inválida', null, 800000,
     '2027-01-31', null, 'FIXED', 800001, null, 800001
   )$$,
   'P0001', null, 'autor não declara acima do total'
@@ -76,7 +77,7 @@ select is((select count(*)::int from public.incomes where id = '30000000-0000-40
 
 select throws_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000103', 'Falha simulada', 50000,
+    '30000000-0000-4000-8000-000000000103', 'Falha simulada', null, 50000,
     '2027-01-31', null, 'FIXED', 12345, null, 12345
   )$$,
   'P0001', 'falha simulada entre gravações', 'falha na declaração desfaz a origem'
@@ -85,7 +86,7 @@ select is((select count(*)::int from public.incomes where id = '30000000-0000-40
 
 select lives_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000101', 'Salário corrigido', 900000,
+    '30000000-0000-4000-8000-000000000101', 'Salário corrigido', 'Renda para a casa', 900000,
     '2027-01-31', null, 'FIXED', 500000, null, 500000
   )$$,
   'autor corrige o total e mantém o valor fixo'
@@ -95,14 +96,14 @@ select is((select count(*)::int from public.income_allocations where amount_in_c
 
 select lives_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000104', 'Receita variável', 900000,
+    '30000000-0000-4000-8000-000000000104', 'Receita variável', null, 900000,
     '2027-01-31', null, 'PERCENTAGE', null, 60, 540000
   )$$,
   'autor registra uma declaração percentual calculada no domínio'
 );
 select throws_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000107', 'Percentual divergente', 900000,
+    '30000000-0000-4000-8000-000000000107', 'Percentual divergente', null, 900000,
     '2027-01-31', null, 'PERCENTAGE', null, 60, 539999
   )$$,
   'P0001', null,
@@ -110,14 +111,14 @@ select throws_ok(
 );
 select lives_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000105', 'Receita integral', 100000,
+    '30000000-0000-4000-8000-000000000105', 'Receita integral', null, 100000,
     '2027-01-31', null, 'FULL', null, null, 100000
   )$$,
   'autor compartilha a receita integral'
 );
 select lives_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000106', 'Receita privada', 70000,
+    '30000000-0000-4000-8000-000000000106', 'Receita privada', null, 70000,
     '2027-01-31', null, 'NONE', null, null, 0
   )$$,
   'autor mantém outra receita privada'
@@ -139,7 +140,7 @@ select throws_ok(
 );
 select throws_ok(
   $$select public.save_income(
-    '30000000-0000-4000-8000-000000000101', 'Tentativa de B', 900000,
+    '30000000-0000-4000-8000-000000000101', 'Tentativa de B', null, 900000,
     '2027-01-31', null, 'FIXED', 500000, null, 500000
   )$$,
   'P0001', null, 'B não redistribui a receita de A'

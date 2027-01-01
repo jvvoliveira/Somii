@@ -1,10 +1,19 @@
 "use client";
 
 import { useActionState, useId, useState } from "react";
-import { formatAmountInput } from "../domain/input";
+import {
+  calculateSharedAmount,
+  type IncomeAllocation,
+} from "../domain/distribution";
+import {
+  formatAmountInput,
+  parseAmountInCents,
+  parsePercentageBasisPoints,
+} from "../domain/input";
 import type { IncomeFormState } from "../server/actions";
 import { saveIncomeAction } from "../server/actions";
 import type { OwnedIncome } from "../server/get-income-page-data";
+import { formatCurrency } from "./format-currency";
 
 type Income = OwnedIncome;
 
@@ -36,10 +45,12 @@ function initialPercentage(income?: Income) {
 export function IncomeForm({
   incomeId,
   income,
+  publicDescription,
   hasActiveCouple,
 }: {
   incomeId: string;
   income?: Income;
+  publicDescription?: string | null;
   hasActiveCouple: boolean;
 }) {
   const [state, formAction, isPending] = useActionState<
@@ -49,12 +60,23 @@ export function IncomeForm({
   const [allocationType, setAllocationType] = useState(
     initialAllocation(income),
   );
+  const [amount, setAmount] = useState(
+    income ? formatAmountInput(income.amount_in_cents) : "",
+  );
+  const [fixedAmount, setFixedAmount] = useState(initialFixedAmount(income));
+  const [percentage, setPercentage] = useState(initialPercentage(income));
   const formId = useId();
   const privacyNoteId = `${formId}-privacy-note`;
   const percentageHelpId = `${formId}-percentage-help`;
   const errorId = `${formId}-error`;
   const describedBy = (field: NonNullable<IncomeFormState["field"]>) =>
     state.field === field ? errorId : undefined;
+  const preview = getAllocationPreview(
+    amount,
+    allocationType,
+    fixedAmount,
+    percentage,
+  );
 
   return (
     <form action={formAction} className="space-y-4">
@@ -78,6 +100,8 @@ export function IncomeForm({
           <input
             className="h-11 rounded-md border border-input bg-background px-3 text-base font-normal tabular-nums"
             name="amount"
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
             aria-invalid={state.field === "amount"}
             aria-describedby={[privacyNoteId, describedBy("amount")]
               .filter(Boolean)
@@ -85,9 +109,6 @@ export function IncomeForm({
             inputMode="decimal"
             placeholder="0,00"
             required
-            defaultValue={
-              income ? formatAmountInput(income.amount_in_cents) : ""
-            }
           />
         </label>
         <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
@@ -137,12 +158,13 @@ export function IncomeForm({
             <input
               className="h-11 rounded-md border border-input bg-background px-3 text-base font-normal tabular-nums"
               name="fixedAmount"
+              value={fixedAmount}
+              onChange={(event) => setFixedAmount(event.target.value)}
               aria-invalid={state.field === "fixedAmount"}
               aria-describedby={describedBy("fixedAmount")}
               inputMode="decimal"
               placeholder="0,00"
               required
-              defaultValue={initialFixedAmount(income)}
             />
           </label>
         ) : null}
@@ -154,6 +176,8 @@ export function IncomeForm({
               <input
                 className="h-11 w-full rounded-md border border-input bg-background px-3 pr-10 text-base font-normal tabular-nums"
                 name="percentage"
+                value={percentage}
+                onChange={(event) => setPercentage(event.target.value)}
                 aria-invalid={state.field === "percentage"}
                 aria-describedby={[percentageHelpId, describedBy("percentage")]
                   .filter(Boolean)
@@ -161,7 +185,6 @@ export function IncomeForm({
                 inputMode="decimal"
                 placeholder="60"
                 required
-                defaultValue={initialPercentage(income)}
               />
               <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm font-normal text-muted-foreground">
                 %
@@ -176,11 +199,53 @@ export function IncomeForm({
           </label>
         ) : null}
 
+        {hasActiveCouple && allocationType !== "NONE" ? (
+          <label className="grid gap-1.5 text-sm font-medium">
+            Descrição pública (opcional)
+            <input
+              className="h-11 rounded-md border border-input bg-background px-3 text-base font-normal"
+              name="publicDescription"
+              defaultValue={publicDescription ?? ""}
+              autoComplete="off"
+              aria-describedby={privacyNoteId}
+            />
+          </label>
+        ) : null}
+
         <p id={privacyNoteId} className="text-sm text-muted-foreground">
-          Só você vê a descrição privada e o valor total. O casal vê apenas o
-          valor declarado.
+          Só você vê a descrição privada e o valor total. O casal vê o valor
+          declarado e, se informado, a descrição pública.
         </p>
       </fieldset>
+
+      <section
+        aria-label="Prévia da distribuição"
+        aria-live="polite"
+        aria-atomic="true"
+        className="rounded-lg bg-muted p-4"
+      >
+        <h3 className="text-sm font-semibold">Prévia da distribuição</h3>
+        {preview ? (
+          <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-muted-foreground">Individual</dt>
+              <dd className="font-semibold wrap-anywhere tabular-nums">
+                {formatCurrency(preview.personalAmountInCents)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Casal</dt>
+              <dd className="font-semibold wrap-anywhere tabular-nums">
+                {formatCurrency(preview.sharedAmountInCents)}
+              </dd>
+            </div>
+          </dl>
+        ) : (
+          <p className="mt-1 text-sm text-muted-foreground">
+            Informe valores válidos para ver a prévia.
+          </p>
+        )}
+      </section>
 
       {state.message ? (
         <p
@@ -205,4 +270,40 @@ export function IncomeForm({
       </button>
     </form>
   );
+}
+
+function getAllocationPreview(
+  amount: string,
+  allocationType: Income["allocation_type"],
+  fixedAmount: string,
+  percentage: string,
+): { personalAmountInCents: number; sharedAmountInCents: number } | null {
+  const amountInCents = parseAmountInCents(amount);
+  if (amountInCents === null || amountInCents <= 0) return null;
+
+  let allocation: IncomeAllocation;
+  if (allocationType === "FIXED") {
+    const amountToShare = parseAmountInCents(fixedAmount);
+    if (amountToShare === null) return null;
+    allocation = { type: "FIXED", amountInCents: amountToShare };
+  } else if (allocationType === "PERCENTAGE") {
+    const basisPoints = parsePercentageBasisPoints(percentage);
+    if (basisPoints === null) return null;
+    allocation = { type: "PERCENTAGE", basisPoints };
+  } else {
+    allocation = { type: allocationType };
+  }
+
+  try {
+    const sharedAmountInCents = calculateSharedAmount(
+      amountInCents,
+      allocation,
+    );
+    return {
+      personalAmountInCents: amountInCents - sharedAmountInCents,
+      sharedAmountInCents,
+    };
+  } catch {
+    return null;
+  }
 }
